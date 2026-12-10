@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb{C})$ be positive semidefinite. Let $\\mathcal{W}_{7,4}$ be the set of all $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$. Write $w(A,B)$ for the product in the order specified by $w$. Taking $A^{7/4}$ by spectral calculus, does the following inequality hold for every such pair?\n\n$$\n\\operatorname{Re}\\operatorname{Tr}\\!\\left((A^{7/4}B)^4\\right)\n\\;\\le\\; \\frac{1}{330}\\sum_{w\\in\\mathcal{W}_{7,4}}\n         \\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary matrix trace. The trace on the left is real by taking adjoints and using cyclicity. Reversing all the words pairs conjugate traces on the right. The Lean target multiplies the inequality by $330$.",
+          "title": "The refined Bessis–Moussa–Villani spectral-power lower bound at (7,4) in all finite dimensions",
+          "value": "The spectral-power comparison gives a lower bound for the mean of 330 ordered traces, including singular positive semidefinite inputs. For exponential inputs, Hägele’s Lemma 2 turns it into the corresponding (7,4) lower bound of the refined Bessis–Moussa–Villani conjecture."
+        },
+        "zh": {
+          "statement": "设 $d$ 为正整数，$A,B\\in M_d(\\mathbb{C})$ 均为半正定矩阵。令 $\\mathcal{W}_{7,4}$ 为由七个字母 $A$ 和四个字母 $B$ 组成的全部 $\\binom{11}{4}=330$ 个有序字，$w(A,B)$ 表示按字 $w$ 的次序相乘得到的矩阵。用谱演算定义 $A^{7/4}$。对每一对这样的矩阵，以下不等式是否成立？\n\n$$\n\\operatorname{Re}\\operatorname{Tr}\\!\\left((A^{7/4}B)^4\\right)\n\\;\\le\\; \\frac{1}{330}\\sum_{w\\in\\mathcal{W}_{7,4}}\n         \\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$\n\n其中 $\\operatorname{Tr}$ 是通常的矩阵迹。由取伴随与迹的循环不变性，左边所取的迹为实数。右边把所有字反序后，相应的迹互为复共轭。Lean 目标将不等式两边同乘了 $330$。",
+          "title": "精细 Bessis–Moussa–Villani 猜想的 (7,4) 谱幂乘积下界（任意有限维）",
+          "value": "谱幂乘积为 330 个有序字的迹平均值提供下界，也涵盖奇异半正定矩阵。输入为矩阵指数时，Hägele 的引理 2 由此推出精细 Bessis–Moussa–Villani 猜想的 (7,4) 指数迹下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, PDF p. 2, §1, display (Eₙ,ₘ) at (7,4) and Theorem 2. See p. 3, Lemma 2, for the implication to (L₇,₄).",
+        "path": "README.md",
+        "prior_credit": "Hägele gives the product comparison (Eₙ,ₘ) and proves (E₇,₄) through dimension two in Theorem 2. TrureTuring contributors prove the all-dimensional comparison in RefinedBMV.product_bound74, with B allowed to be any Hermitian matrix.",
+        "revision": "c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
+        "sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132"
+      },
+      "state": "preparing",
+      "target_digest": "9e5fb3394ceb5c7a3e7ca2a0aefcda9dd079362902210f4e8d39aeabbe3632e0"
+    }
+  }
 }
