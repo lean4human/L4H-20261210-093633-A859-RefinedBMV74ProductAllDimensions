@@ -24,6 +24,30 @@
           "value": "谱幂乘积为 330 个有序字的迹平均值提供下界，也涵盖奇异半正定矩阵。输入为矩阵指数时，Hägele 的引理 2 由此推出精细 Bessis–Moussa–Villani 猜想的 (7,4) 指数迹下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At dimension zero the sum of diagonal entries is empty, throughout both trace expressions. Positive spectral powers remain defined on zero eigenvalues of singular PSD matrices.",
+        "correspondence": {
+          "conclusion": "The real trace of (A^(7/4) B)^4 is bounded above by the mean of the 330 word traces. Taking real parts and multiplying by 330 gives the displayed Lean comparison.",
+          "correspondence": "The word list has one entry per selection of four B positions, the evaluator multiplies in order and the sum of real traces equals the real part of the full trace sum. Adjoints and cyclicity give reality of the product trace and of the sum over all words.",
+          "definitions": "The source averages all choices of B positions in the word of length eleven. The frozen file uses Boolean lists, their ordered matrix evaluations and the ordinary trace. The positive real exponent of A is the spectral exponent.",
+          "hypotheses": "The source assumes two positive semidefinite matrices of the same finite size. Both PosSemidef hypotheses appear in the Lean target for complex matrices over a common Fin d.",
+          "reviewer": "site-review-f3zKY10aUpbWsgfoRB4aFuNmMmFQYb4AjrcvguL_1LM",
+          "scope": "The paper treats (E₇,₄) through dimension two. The frozen target retains all finite dimensions and permits singular PSD matrices. Lemma 2 on PDF p. 3 gives the consequent (L₇,₄) for exponential inputs.",
+          "source_statement": "The manuscript states the (Eₙ,ₘ) lower comparison on PDF p. 2, §1. The frozen question sets n = 7 and m = 4, with the all-dimensional scope beyond the d ≤ 2 case of Theorem 2."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and introduces its own word definitions. Hägele’s Lemma 2 relates the product and exponential statements. The separate proof candidate cites the pinned TrureTuring theorem.",
+        "domains": "Each size d carries two complex d by d matrices. Fin d supplies both row and column indices and ℕ quantifies sizes in Lean.",
+        "evidence": {
+          "audit_sha256": "c16ba710439a1f6515c6bb9e28cef5a491f5a707490b7b22e29a8db4e9815894",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2fae03912f66cdfd8c0c82809233f9074f6b3b8442939fbb25a8596bf09d540"
+        },
+        "nonvacuity": "For d = 1, A = B = [1] satisfies both PSD hypotheses and gives equality. The same holds for two copies of diag(1,0) at d = 2, which exhibits an admissible singular pair.",
+        "preparer": "site-publication-c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
+        "reviewer": "site-review-f3zKY10aUpbWsgfoRB4aFuNmMmFQYb4AjrcvguL_1LM",
+        "source_sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132",
+        "target_digest": "9e5fb3394ceb5c7a3e7ca2a0aefcda9dd079362902210f4e8d39aeabbe3632e0"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
         "sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e5fb3394ceb5c7a3e7ca2a0aefcda9dd079362902210f4e8d39aeabbe3632e0"
     }
   }
