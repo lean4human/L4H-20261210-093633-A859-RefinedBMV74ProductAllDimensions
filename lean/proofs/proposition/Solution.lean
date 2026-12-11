@@ -2,6 +2,8 @@
 import Target
 import D5.S3.Quantum.Analysis.RefinedBMV67
 
+open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
+
 private theorem hagele74ProductWords_eq (a b : ℕ) :
     hagele74ProductWords a b = RefinedBMV.balancedWords a b := by
   induction a generalizing b with
