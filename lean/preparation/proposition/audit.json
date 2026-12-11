@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source uses positive sizes and includes singular matrices. The added dimension zero case has empty trace sums and gives equality, so the proposition has the same truth value.",
+      "clause": "matrix-domain",
+      "conclusion": "After both hypotheses are introduced, each pair must satisfy the scaled real trace inequality of the product comparison at counts seven and four.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ represents the complex square matrices M_d(ℂ) used in the frozen statement. An index of Fin d ranges over exactly d entries.",
+      "dependencies": "The matrix and positivity notation is provided by Mathlib. The domain contains no additional assumption of invertibility, commutativity, or a dimension upper bound.",
+      "hypotheses": "The two implications assume A.PosSemidef and B.PosSemidef independently. These hypotheses impose Hermitian symmetry and a nonnegative quadratic form on each input.",
+      "nonvacuity": "For d = 1, the pair of one-by-one identity matrices satisfies both assumptions. At d = 2 the pair A = B = diag(1,0) also satisfies them.",
+      "quantifiers": "The displayed inequality is universally quantified over finite sizes and over both matrices at each size. Lean uses one natural number d and the same Fin d for all row and column indices.",
+      "scope_and_credit": "The PSD domain is from Hägele, arXiv:2611.00129v1, p. 2, display (Eₙ,ₘ) and Theorem 2. Theorem 2 gives the (7,4) comparison through dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count yields a single repeated-letter word and two zero counts yield the empty word. These base cases support the recursion used at the positive counts seven and four.",
+      "clause": "ordered-words",
+      "conclusion": "Each choice of four of the eleven positions for B determines one word. The complementary positions contain A, yielding exactly 330 entries in the list.",
+      "definitions": "The recursive branches prefix true for A or false for B. The first letters make the branches disjoint. The empty list is the sole word with both counts zero.",
+      "dependencies": "The target enumerates letters with Mathlib lists and Booleans. Its recursion is present in the frozen file and its comment credits the pinned TrureTuring word module.",
+      "hypotheses": "The set of symbolic words depends only on the two letter counts. Distinct words remain distinct entries even when their matrix evaluations happen to agree.",
+      "nonvacuity": "The list at counts seven and four contains the word consisting of seven A letters followed by four B letters, along with every other ordering of those counts.",
+      "quantifiers": "The helper is defined for any natural counts a and b. The target uses exactly the single instance with a = 7 and b = 4 for every pair of PSD matrices.",
+      "scope_and_credit": "Hägele defines the word sum S on p. 2 and averages all position choices. The frozen Boolean representation applies that definition without identifying cyclic rotations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-word identity makes the last letter evaluate to its own matrix. Singular factors and dimension zero still admit multiplication and the indicated trace.",
+      "clause": "ordered-product",
+      "conclusion": "Evaluating each ordered word produces precisely its matrix product in the order of the source. The target takes the ordinary matrix trace of that product afterward.",
+      "definitions": "The empty product is the identity matrix. For a nonempty word Lean left-multiplies the value of its tail by the matrix denoted by the first Boolean.",
+      "dependencies": "Evaluation uses Mathlib matrix multiplication and identity. Associativity of matrix multiplication makes the right-associated recursion implement the ordered product.",
+      "hypotheses": "Both input matrices have the same Fin d row and column types, so their products are defined. No commutativity assumption is used in evaluating a word.",
+      "nonvacuity": "The word with all seven A letters followed by all four B letters evaluates to A^7 B^4, an included term even for a noncommuting pair.",
+      "quantifiers": "The evaluator is defined for a common finite size d and for every Boolean list. The target calls it on each word in the list at counts seven and four.",
+      "scope_and_credit": "The word products are those of Hägele’s introductory definition of S on p. 2. The Lean encoding is credited to TrureTuring in the frozen target comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjoint of the fourth power interchanges the order of the two factors in each repetition and cyclicity restores the trace. Word reversal is a bijection giving conjugate traces in the sum. Taking real parts therefore preserves the comparison.",
+      "clause": "spectral-trace-comparison",
+      "conclusion": "The lower bound is the trace of the fourth power of the spectral-power product. Lean multiplies the average comparison by the positive constant 330 and keeps the same inequality direction.",
+      "definitions": "The inner exponent 7 / 4 is real and denotes the spectral power of A. The outer exponent is the natural fourth power of the matrix product A^(7/4) B.",
+      "dependencies": "The statement uses Mathlib real matrix powers, natural matrix powers, trace and real part, together with the local word definitions. Lemma 2 concerns a consequence on exponential inputs.",
+      "hypotheses": "Positive semidefiniteness gives nonnegative eigenvalues of A for the real power and makes both matrices Hermitian for the trace identities. Zero eigenvalues are permitted.",
+      "nonvacuity": "With d = 1 and A = B equal to the identity, the normalized comparison is 1 ≤ 1 and both Lean sides equal 330, with all 330 indexed words counted.",
+      "quantifiers": "The comparison is the instance n = 7 and m = 4 of the source family. It is required for every same-sized PSD pair and every finite size represented by d.",
+      "scope_and_credit": "Hägele states the product comparison on p. 2 and proves the low-dimensional range in Theorem 2. TrureTuring contributors give the complete comparison in RefinedBMV.product_bound74.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the zero-dimensional case and any zero matrix factor give equality. The paper uses spectral powers for nonnegative eigenvalues and the target includes the empty trace convention.",
+      "clause": "singular-and-empty-inputs",
+      "conclusion": "At d = 0, the trace of the spectral product and every term in the word sum are zero, yielding 0 ≤ 0. In positive sizes the target includes every singular PSD input.",
+      "definitions": "At d = 0, the sum defining Matrix.trace is over the empty type Fin 0 and is zero. For singular PSD matrices the positive fractional exponent maps zero eigenvalues to zero.",
+      "dependencies": "This boundary case uses the ordinary trace as a diagonal sum and a positive real exponent on a PSD matrix. It requires neither a matrix logarithm nor a division by d.",
+      "hypotheses": "The hypotheses specify PSD matrices with no determinant or inverse condition. The unique zero-dimensional matrix meets the PSD conditions because its quadratic forms are zero.",
+      "nonvacuity": "The singular nonzero pair A = B = diag(1,0) at d = 2 meets the hypotheses. Its traces are one for the spectral product and each word before scaling.",
+      "quantifiers": "The natural dimension parameter includes zero and all positive sizes. At each size the two universally quantified matrices have that same size and are tested for PSD.",
+      "scope_and_credit": "Hägele’s (Eₙ,ₘ) includes singular PSD matrices on p. 2. The frozen README explicitly states the Lean dimension zero convention, which adds an automatic equality case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2fae03912f66cdfd8c0c82809233f9074f6b3b8442939fbb25a8596bf09d540",
+  "repository": "lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions",
+  "reviewer_operation": "site-review-f3zKY10aUpbWsgfoRB4aFuNmMmFQYb4AjrcvguL_1LM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the full specialization of Hägele’s display (Eₙ,ₘ) to (7,4), including both PSD hypotheses, the common finite dimension, the ordered word sum and ordinary trace, the spectral exponent and the lower-bound direction. The clauses trace these obligations to the exact frozen Lean bytes. Multiplication by 330 and taking real parts preserve the inequality, and dimension zero adds a trace equality already identified in the manuscript. Theorem 2 is credited for the low-dimensional case and Lemma 2 for the implication to the exponential comparison.",
+  "source_digest": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb{C})$ be positive semidefinite.",
+      "id": "matrix-domain",
+      "lean_fragment": "  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{W}_{7,4}$ be the set of all $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$.",
+      "id": "ordered-words",
+      "lean_fragment": "/-- List every ordered word with the given counts, using true for A and false for B. -/\ndef hagele74ProductWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele74ProductWords 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele74ProductWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele74ProductWords a (b + 1)).map (true :: ·) ++\n      (hagele74ProductWords (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w(A,B)$ for the product in the order specified by $w$.",
+      "id": "ordered-product",
+      "lean_fragment": "/-- Multiply the matrices in word order, starting with the empty product. -/\nnoncomputable def hagele74ProductEvalWord {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele74ProductEvalWord A B w\n  | false :: w => B * hagele74ProductEvalWord A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Taking $A^{7/4}$ by spectral calculus, does the following inequality hold for every such pair?\n\n$$\n\\operatorname{Re}\\operatorname{Tr}\\!\\left((A^{7/4}B)^4\\right)\n\\;\\le\\; \\frac{1}{330}\\sum_{w\\in\\mathcal{W}_{7,4}}\n         \\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary matrix trace. The trace on the left is real by taking adjoints and using cyclicity. Reversing all the words pairs conjugate traces on the right. The Lean target multiplies the inequality by $330$.",
+      "id": "spectral-trace-comparison",
+      "lean_fragment": "/-- Hägele's product lower bound at (7,4), multiplied by the number of words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    330 * (Matrix.trace (((A ^ (7 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((hagele74ProductWords 7 4).map\n        (fun w => (Matrix.trace (hagele74ProductEvalWord A B w)).re)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two complex square matrices have the same finite dimension and may be singular. The Lean statement also includes $d=0$, where both traces are zero.",
+      "id": "singular-and-empty-inputs",
+      "lean_fragment": "  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    330 * (Matrix.trace (((A ^ (7 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((hagele74ProductWords 7 4).map\n        (fun w => (Matrix.trace (hagele74ProductEvalWord A B w)).re)).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the (7,4) product comparison for every finite complex positive semidefinite pair. The formalization enumerates the 330 ordered words and expresses the real trace inequality after multiplication by 330.",
+      "credit": "Daniel Hägele formulates the product comparison in arXiv:2611.00129v1 and proves the (7,4) case through dimension two in Theorem 2. TrureTuring contributors provide the all-dimensional theorem RefinedBMV.product_bound74 at the pinned revision credited in the target.",
+      "motivation": "Hägele compares the trace of an evenly spaced spectral-power product with the mean trace over all words of the same bidegree. Lemma 2 gives the corresponding refined Bessis–Moussa–Villani exponential lower bound on exponential inputs.",
+      "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb{C})$ be positive semidefinite. Let $\\mathcal{W}_{7,4}$ be the set of all $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$. Write $w(A,B)$ for the product in the order specified by $w$. Taking $A^{7/4}$ by spectral calculus, does the following inequality hold for every such pair?\n\n$$\n\\operatorname{Re}\\operatorname{Tr}\\!\\left((A^{7/4}B)^4\\right)\n\\;\\le\\; \\frac{1}{330}\\sum_{w\\in\\mathcal{W}_{7,4}}\n         \\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary matrix trace. The trace on the left is real by taking adjoints and using cyclicity. Reversing all the words pairs conjugate traces on the right. The Lean target multiplies the inequality by $330$.",
+      "title": "The refined Bessis–Moussa–Villani spectral-power lower bound at (7,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "本题把谱幂乘积比较固定在 (7,4)，量化所有同维的有限维复半正定矩阵对。形式化枚举 330 个有序字，并将取实部后的迹不等式两边同乘 330。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 中陈述谱幂乘积比较，并在定理 2 证明 (7,4) 的至多二维情形。TrureTuring 贡献者在固定提交的 RefinedBMV.product_bound74 给出全维证明。",
+      "motivation": "Hägele 将均匀交错的谱幂乘积的迹与同一双次数所有有序字的迹平均值比较。对矩阵指数输入，引理 2 由此推出对应的精细 Bessis–Moussa–Villani 指数迹下界。",
+      "statement": "设 $d$ 为正整数，$A,B\\in M_d(\\mathbb{C})$ 均为半正定矩阵。令 $\\mathcal{W}_{7,4}$ 为由七个字母 $A$ 和四个字母 $B$ 组成的全部 $\\binom{11}{4}=330$ 个有序字，$w(A,B)$ 表示按字 $w$ 的次序相乘得到的矩阵。用谱演算定义 $A^{7/4}$。对每一对这样的矩阵，以下不等式是否成立？\n\n$$\n\\operatorname{Re}\\operatorname{Tr}\\!\\left((A^{7/4}B)^4\\right)\n\\;\\le\\; \\frac{1}{330}\\sum_{w\\in\\mathcal{W}_{7,4}}\n         \\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr).\n$$\n\n其中 $\\operatorname{Tr}$ 是通常的矩阵迹。由取伴随与迹的循环不变性，左边所取的迹为实数。右边把所有字反序后，相应的迹互为复共轭。Lean 目标将不等式两边同乘了 $330$。",
+      "title": "精细 Bessis–Moussa–Villani 猜想的 (7,4) 谱幂乘积下界（任意有限维）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions",
+  "review_scope": {
+    "boundary_cases": "At dimension zero the sum of diagonal entries is empty, throughout both trace expressions. Positive spectral powers remain defined on zero eigenvalues of singular PSD matrices.",
+    "correspondence": {
+      "conclusion": "The real trace of (A^(7/4) B)^4 is bounded above by the mean of the 330 word traces. Taking real parts and multiplying by 330 gives the displayed Lean comparison.",
+      "correspondence": "The word list has one entry per selection of four B positions, the evaluator multiplies in order and the sum of real traces equals the real part of the full trace sum. Adjoints and cyclicity give reality of the product trace and of the sum over all words.",
+      "definitions": "The source averages all choices of B positions in the word of length eleven. The frozen file uses Boolean lists, their ordered matrix evaluations and the ordinary trace. The positive real exponent of A is the spectral exponent.",
+      "hypotheses": "The source assumes two positive semidefinite matrices of the same finite size. Both PosSemidef hypotheses appear in the Lean target for complex matrices over a common Fin d.",
+      "reviewer": "site-review-f3zKY10aUpbWsgfoRB4aFuNmMmFQYb4AjrcvguL_1LM",
+      "scope": "The paper treats (E₇,₄) through dimension two. The frozen target retains all finite dimensions and permits singular PSD matrices. Lemma 2 on PDF p. 3 gives the consequent (L₇,₄) for exponential inputs.",
+      "source_statement": "The manuscript states the (Eₙ,ₘ) lower comparison on PDF p. 2, §1. The frozen question sets n = 7 and m = 4, with the all-dimensional scope beyond the d ≤ 2 case of Theorem 2."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and introduces its own word definitions. Hägele’s Lemma 2 relates the product and exponential statements. The separate proof candidate cites the pinned TrureTuring theorem.",
+    "domains": "Each size d carries two complex d by d matrices. Fin d supplies both row and column indices and ℕ quantifies sizes in Lean.",
+    "nonvacuity": "For d = 1, A = B = [1] satisfies both PSD hypotheses and gives equality. The same holds for two copies of diag(1,0) at d = 2, which exhibits an admissible singular pair.",
+    "preparer": "site-publication-c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
+    "reviewer": "site-review-f3zKY10aUpbWsgfoRB4aFuNmMmFQYb4AjrcvguL_1LM",
+    "source_sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132",
+    "target_digest": "9e5fb3394ceb5c7a3e7ca2a0aefcda9dd079362902210f4e8d39aeabbe3632e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, PDF p. 2, §1, display (Eₙ,ₘ) at (7,4) and Theorem 2. See p. 3, Lemma 2, for the implication to (L₇,₄).",
+    "path": "README.md",
+    "prior_credit": "Hägele gives the product comparison (Eₙ,ₘ) and proves (E₇,₄) through dimension two in Theorem 2. TrureTuring contributors prove the all-dimensional comparison in RefinedBMV.product_bound74, with B allowed to be any Hermitian matrix.",
+    "revision": "c3aab23e44d0f8ee481db841a3ead84b8a9114c0",
+    "sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132"
+  },
+  "source_digest": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132",
+  "sources": {
+    "README.md": {
+      "sha256": "02eb33eaa28a3951485b9de0325e126255e9e19b1f78eda4c73ea12ebc10f132"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/- The word definitions are adapted from TrureTuring (Apache-2.0),\n   D5/S3/Quantum/Analysis/RefinedBMVWords.lean at\n   1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\n/-- List every ordered word with the given counts, using true for A and false for B. -/\ndef hagele74ProductWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele74ProductWords 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele74ProductWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele74ProductWords a (b + 1)).map (true :: ·) ++\n      (hagele74ProductWords (a + 1) b).map (false :: ·)\n\n/-- Multiply the matrices in word order, starting with the empty product. -/\nnoncomputable def hagele74ProductEvalWord {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele74ProductEvalWord A B w\n  | false :: w => B * hagele74ProductEvalWord A B w\n\n/-- Hägele's product lower bound at (7,4), multiplied by the number of words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    330 * (Matrix.trace (((A ^ (7 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n      ((hagele74ProductWords 7 4).map\n        (fun w => (Matrix.trace (hagele74ProductEvalWord A B w)).re)).sum\n",
+    "state": "preparing",
+    "target_digest": "9e5fb3394ceb5c7a3e7ca2a0aefcda9dd079362902210f4e8d39aeabbe3632e0"
+  },
+  "target_id": "proposition"
+}
